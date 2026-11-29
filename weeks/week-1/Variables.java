@@ -9,6 +9,8 @@
  * referenced using variables.
  */
 public class Variables {
+    @SuppressWarnings("unused") // Ignore this. This is just so Java doesn't warn me about declaring variables
+                                // that aren't referenced.
     public static void main(String[] args) {
         /*
          * Integers
@@ -20,10 +22,10 @@ public class Variables {
         short b = 1_000; // 16 bits [-32,768, 32,767]
         int c = 1_000_000; // 32 bits [-4,294,967,296, -4,294,967,295]
         long d = 1_000_000_000; // 64 bits [-2^64, 2^64 - 1]
-        System.out.println(a);
-        System.out.println(b);
-        System.out.println(c);
-        System.out.println(d);
+        int e; // Declaring variable without initializing it. Java will throw an error if you
+               // try to access an uninitialized variable.
+        int f = 0, g = 1; // You can declare multiple variables at once by separating them with a comma.
+                          // However, this is discouraged.
         /*
          * Decimals
          * Floating-point numbers, a.k.a. floats, are used for storing decimal numbers.
@@ -32,13 +34,11 @@ public class Variables {
          * type uses 32 bits, while double uses 64-bits (hence, it is a double-precison
          * floating-point number).
          */
-        float e = 2.71828f; // 32-bits
+        float pi = 3.14159f; // 32-bits
         // This is an example of declaring a decimal literal using scientific notation.
         // For a number of the form n * 10^m, the literal should be written as either
         // [n]e^[m] or [n]E^[m].
         double G = 6.674E-11; // 64 bits
-        System.out.println(e);
-        System.out.println(G);
         /*
          * Booleans
          * A boolean variable is only capable of holding one of two values. These can be
@@ -47,8 +47,6 @@ public class Variables {
          */
         boolean isBlue = false; // Can store `true` or `false`.
         boolean isDog = true;
-        System.out.println(isBlue);
-        System.out.println(isDog);
         /*
          * Text
          * Text can be stored in one of two ways: as a single character using the `char`
@@ -59,7 +57,5 @@ public class Variables {
         char ch = 'ö'; // Char can store any 16-bit unicode character.
         String s = "All your base are belong to us."; // String can be of arbitrary length. Be careful not to take up
                                                       // too much memory.
-        System.out.println(ch);
-        System.out.println(s);
     }
 }
