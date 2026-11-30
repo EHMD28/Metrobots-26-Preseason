@@ -59,5 +59,19 @@ public class Variables {
         char ch = 'ö'; // Char can store any 16-bit unicode character.
         String s = "All your base are belong to us."; // String can be of arbitrary length. Be careful not to take up
                                                       // too much memory.
+        /**
+         * Arrays
+         * It's possible to store multiple values in sequence using an array. In Java,
+         * arrays are immutable, so while you can change the values within the array,
+         * you cannot change the number of elements in the array. For a mutable array,
+         * use `ArrayList` instead.
+         */
+        int[] zeroes = new int[5]; // An empty list of 5 integers, all 0;
+        int[] nums = new int[] { 1, 2, 3, 4, 5 }; // An array of integers initialized with the values 1 through 5.
+        int firstNum = nums[0]; // To access an individual element of an array, use the syntax arrayName[index],
+                                // where index is a non-negative integer. It's important to note that the first
+                                // element of the array is at index 0, not index 1. This is the case in most
+                                // programming languages. The valid indexes of an array are from 0 to
+                                // array.length - 1.
     }
 }

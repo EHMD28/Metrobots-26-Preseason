@@ -83,6 +83,21 @@ public class Operators {
         int bitNot = ~n1; // Bitwise NOT. Flips all the bits of the number. 1s become 0 and 0s become 1.
         int bitXor = n1 ^ n2; // Bitwise XOR. If either of the bits in the same position are 1, but not both
                               // of them, then the corresponding output bit is 1.
+        /**
+         * Compound Assignment Operators
+         * Java has a special syntax if you want to apply an operator and assign the
+         * result to a variable at the same time.
+         */
+        a += b; // Equivalent to `a = a + b`.
+        a -= b; // Equivalent to `a = a - b`.
+        a *= b; // Equivalent to `a = a * b`.
+        a /= b; // Equivavlent to `a = a / b`.
+        a %= b; // Equivalent to `a = a % b`.
+        a &= b; // Equivalent to `a = a & b`.
+        a |= b; // Equivalent to `a = a | b`.
+        a ^= b; // Equivalent to `a = a ^ b`.
+        a++; // This is the increment operator. It is equivalent to `a = a + 1`.
+        a--; // This is the decrement operator. It is equivalent to `a = a - 1`.
         // We will cover the ternary and instanceof operators in the conditional logic
         // section.
     }
