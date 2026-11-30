@@ -35,6 +35,16 @@ public class MethodReferencesAndLambdas {
         double apply(double a, double b);
     }
 
+    static boolean isEven(int n) {
+        return n % 2 == 0;
+    }
+
+    static void repeat(int times, Runnable action) {
+        for (int i = 0; i < times; i++) {
+            action.run();
+        }
+    }
+
     @SuppressWarnings("unused") // Ignore this. This is just so Java doesn't warn me about declaring variables
                                 // that aren't referenced.
     public static void main(String[] args) {
@@ -130,15 +140,5 @@ public class MethodReferencesAndLambdas {
         List<String> teams = List.of("254", "1678", "971");
         teams.forEach(System.out::println);
         teams.forEach(team -> System.out.println("Team " + team)); // Equivalent lambda.
-    }
-
-    static boolean isEven(int n) {
-        return n % 2 == 0;
-    }
-
-    static void repeat(int times, Runnable action) {
-        for (int i = 0; i < times; i++) {
-            action.run();
-        }
     }
 }

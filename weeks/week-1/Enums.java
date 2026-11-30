@@ -9,6 +9,40 @@
  * file, they are declared below the Enums class.
  */
 public class Enums {
+    enum IntakeState {
+        IDLE,
+        INTAKING,
+        OUTTAKING // The last constant doesn't need a comma.
+    }
+
+    enum DriveMode {
+        // Each constant calls the constructor below. The semicolon at the end of the
+        // list is required whenever the enum has anything after the constants.
+        TANK("Tank Drive", 1.0),
+        ARCADE("Arcade Drive", 1.0),
+        SLOW("Slow Mode", 0.3);
+
+        private final String displayName;
+        private final double maxSpeed;
+
+        DriveMode(String displayName, double maxSpeed) {
+            this.displayName = displayName;
+            this.maxSpeed = maxSpeed;
+        }
+
+        String getDisplayName() {
+            return displayName;
+        }
+
+        double getMaxSpeed() {
+            return maxSpeed;
+        }
+
+        String describe() {
+            return displayName + " limits output to " + (int) (maxSpeed * 100) + "%";
+        }
+    }
+
     @SuppressWarnings("unused") // Ignore this. This is just so Java doesn't warn me about declaring variables
                                 // that aren't referenced.
     public static void main(String[] args) {
@@ -70,39 +104,5 @@ public class Enums {
         double joystick = 1.0;
         double output = joystick * mode.getMaxSpeed(); // 0.3
         System.out.println(mode.describe());
-    }
-}
-
-enum IntakeState {
-    IDLE,
-    INTAKING,
-    OUTTAKING // The last constant doesn't need a comma.
-}
-
-enum DriveMode {
-    // Each constant calls the constructor below. The semicolon at the end of the
-    // list is required whenever the enum has anything after the constants.
-    TANK("Tank Drive", 1.0),
-    ARCADE("Arcade Drive", 1.0),
-    SLOW("Slow Mode", 0.3);
-
-    private final String displayName;
-    private final double maxSpeed;
-
-    DriveMode(String displayName, double maxSpeed) {
-        this.displayName = displayName;
-        this.maxSpeed = maxSpeed;
-    }
-
-    String getDisplayName() {
-        return displayName;
-    }
-
-    double getMaxSpeed() {
-        return maxSpeed;
-    }
-
-    String describe() {
-        return displayName + " limits output to " + (int) (maxSpeed * 100) + "%";
     }
 }

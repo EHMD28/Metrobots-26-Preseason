@@ -73,5 +73,14 @@ public class Variables {
                                 // element of the array is at index 0, not index 1. This is the case in most
                                 // programming languages. The valid indexes of an array are from 0 to
                                 // array.length - 1.
+        // You can declare a mutli-dimensional array (in this case, 2D) using the
+        // following syntax.
+        char[][] board = new char[][] {
+                { 'X', ' ', 'O' },
+                { 'O', 'X', ' ' },
+                { 'X', ' ', 'X' }
+        };
+        // In this case, you would access a specific element using the syntax
+        // array[row][column].
     }
 }

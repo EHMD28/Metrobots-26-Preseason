@@ -10,6 +10,83 @@
  * Like classes, each of the classes below would normally go in its own file.
  */
 public class Inheritance {
+    static class Subsystem {
+        // The `protected` keyword means this can be used by this class and by its
+        // subclasses (and a few others). A `private` field would be hidden even from
+        // subclasses. See lesson 13 for the full rules.
+        protected String name;
+
+        Subsystem(String name) {
+            this.name = name;
+        }
+
+        void periodic() {
+            System.out.println(name + " base periodic");
+        }
+
+        // The `final` keyword on a method means no subclass is allowed to override it.
+        // Putting it on a class means no one is allowed to extend it.
+        final String getName() {
+            return name;
+        }
+
+        @Override
+        public String toString() {
+            return "Subsystem[" + name + "]";
+        }
+    }
+
+    static class Drivetrain extends Subsystem {
+        private double leftSpeed;
+        private double rightSpeed;
+
+        // If a superclass has a constructor with parameters, the subclass constructor
+        // must start by calling it with `super(...)`. This must be the first line.
+        Drivetrain() {
+            super("Drivetrain");
+        }
+
+        void tankDrive(double left, double right) {
+            leftSpeed = left;
+            rightSpeed = right;
+        }
+
+        @Override
+        void periodic() {
+            super.periodic(); // `super` can also call the parent's version of a method.
+            System.out.println("Left: " + leftSpeed + ", Right: " + rightSpeed);
+        }
+    }
+
+    static class Intake extends Subsystem {
+        Intake() {
+            super("Intake");
+        }
+
+        @Override
+        void periodic() {
+            System.out.println(name + " is spinning the rollers"); // `name` is inherited.
+        }
+    }
+
+    static abstract class AutoRoutine {
+        // Abstract method. No body, and every concrete subclass must provide one.
+        abstract void run();
+
+        // Regular method that subclasses inherit. getClass().getSimpleName() returns
+        // the name of the object's actual class.
+        String describe() {
+            return "Routine: " + getClass().getSimpleName();
+        }
+    }
+
+    static class DriveForward extends AutoRoutine {
+        @Override
+        void run() {
+            System.out.println("Driving forward 2 meters...");
+        }
+    }
+
     @SuppressWarnings("unused") // Ignore this. This is just so Java doesn't warn me about declaring variables
                                 // that aren't referenced.
     public static void main(String[] args) {
@@ -48,7 +125,8 @@ public class Inheritance {
         // doesn't know about tankDrive(), even if it is holding a Drivetrain.
         Subsystem generic = drivetrain;
         // generic.tankDrive(0.5, 0.5); // Error!
-        // Going back the other way is called downcasting, and it can fail, so check with
+        // Going back the other way is called downcasting, and it can fail, so check
+        // with
         // instanceof first. Otherwise, a ClassCastException is thrown.
         if (generic instanceof Drivetrain drive) {
             drive.tankDrive(0.5, 0.5);
@@ -75,82 +153,5 @@ public class Inheritance {
          * inherits that version.
          */
         System.out.println(drivetrain); // Subsystem[Drivetrain]
-    }
-}
-
-class Subsystem {
-    // The `protected` keyword means this can be used by this class and by its
-    // subclasses (and a few others). A `private` field would be hidden even from
-    // subclasses. See lesson 13 for the full rules.
-    protected String name;
-
-    Subsystem(String name) {
-        this.name = name;
-    }
-
-    void periodic() {
-        System.out.println(name + " base periodic");
-    }
-
-    // The `final` keyword on a method means no subclass is allowed to override it.
-    // Putting it on a class means no one is allowed to extend it.
-    final String getName() {
-        return name;
-    }
-
-    @Override
-    public String toString() {
-        return "Subsystem[" + name + "]";
-    }
-}
-
-class Drivetrain extends Subsystem {
-    private double leftSpeed;
-    private double rightSpeed;
-
-    // If a superclass has a constructor with parameters, the subclass constructor
-    // must start by calling it with `super(...)`. This must be the first line.
-    Drivetrain() {
-        super("Drivetrain");
-    }
-
-    void tankDrive(double left, double right) {
-        leftSpeed = left;
-        rightSpeed = right;
-    }
-
-    @Override
-    void periodic() {
-        super.periodic(); // `super` can also call the parent's version of a method.
-        System.out.println("Left: " + leftSpeed + ", Right: " + rightSpeed);
-    }
-}
-
-class Intake extends Subsystem {
-    Intake() {
-        super("Intake");
-    }
-
-    @Override
-    void periodic() {
-        System.out.println(name + " is spinning the rollers"); // `name` is inherited.
-    }
-}
-
-abstract class AutoRoutine {
-    // Abstract method. No body, and every concrete subclass must provide one.
-    abstract void run();
-
-    // Regular method that subclasses inherit. getClass().getSimpleName() returns
-    // the name of the object's actual class.
-    String describe() {
-        return "Routine: " + getClass().getSimpleName();
-    }
-}
-
-class DriveForward extends AutoRoutine {
-    @Override
-    void run() {
-        System.out.println("Driving forward 2 meters...");
     }
 }

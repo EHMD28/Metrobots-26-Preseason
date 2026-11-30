@@ -1,3 +1,4 @@
+
 // Imports let us use classes that are part of Java's standard library. We will
 // explain them in detail in lesson 13.
 import java.util.ArrayList;
@@ -10,11 +11,48 @@ import java.util.Map;
  * keeping the type checking that Java gives you. The type is written in angle
  * brackets, such as `ArrayList<String>`, which reads as "an ArrayList of
  * Strings". Without generics, a collection would have to store plain Objects,
- * and you would have to cast every value you took out, with no warning if you put
+ * and you would have to cast every value you took out, with no warning if you
+ * put
  * in the wrong type. With generics, the compiler catches those mistakes before
  * your code ever runs.
  */
 public class Generics {
+    // A class that holds a single value of any type.
+    static class Box<T> {
+        private T value;
+
+        Box(T value) {
+            this.value = value;
+        }
+
+        T get() {
+            return value;
+        }
+
+        void set(T value) {
+            this.value = value;
+        }
+    }
+
+    // A class can have more than one type parameter.
+    static class Pair<A, B> {
+        private final A first;
+        private final B second;
+
+        Pair(A first, B second) {
+            this.first = first;
+            this.second = second;
+        }
+
+        A getFirst() {
+            return first;
+        }
+
+        B getSecond() {
+            return second;
+        }
+    }
+
     @SuppressWarnings("unused") // Ignore this. This is just so Java doesn't warn me about declaring variables
                                 // that aren't referenced.
     public static void main(String[] args) {
@@ -41,7 +79,8 @@ public class Generics {
         // It is good style to declare the variable using the more general List
         // interface. That way you can swap in a different kind of list later.
         List<String> names = new ArrayList<>();
-        // A HashMap stores pairs of keys and values, and takes two type parameters. You look
+        // A HashMap stores pairs of keys and values, and takes two type parameters. You
+        // look
         // up a value using its key.
         Map<String, Integer> scores = new HashMap<>();
         scores.put("Alice", 10);
@@ -65,7 +104,8 @@ public class Generics {
          * To make your own, add a type parameter in angle brackets after the class
          * name. By convention, it is a single capital letter: T for "type", E for
          * "element", K for "key", and V for "value". Inside the class, you can use it
-         * as if it were a real type. Box and Pair are declared at the bottom of the file.
+         * as if it were a real type. Box and Pair are declared at the bottom of the
+         * file.
          */
         Box<String> stringBox = new Box<>("Hello");
         String contents = stringBox.get(); // "Hello"
@@ -125,41 +165,5 @@ public class Generics {
 
     static <T extends Comparable<T>> T max(T a, T b) {
         return a.compareTo(b) >= 0 ? a : b; // compareTo() is negative, zero, or positive.
-    }
-}
-
-// A class that holds a single value of any type.
-class Box<T> {
-    private T value;
-
-    Box(T value) {
-        this.value = value;
-    }
-
-    T get() {
-        return value;
-    }
-
-    void set(T value) {
-        this.value = value;
-    }
-}
-
-// A class can have more than one type parameter.
-class Pair<A, B> {
-    private final A first;
-    private final B second;
-
-    Pair(A first, B second) {
-        this.first = first;
-        this.second = second;
-    }
-
-    A getFirst() {
-        return first;
-    }
-
-    B getSecond() {
-        return second;
     }
 }
