@@ -9,8 +9,10 @@
  * referenced using variables.
  */
 public class Variables {
-    @SuppressWarnings("unused") // Ignore this. This is just so Java doesn't warn me about declaring variables
-                                // that aren't referenced.
+    @SuppressWarnings("unused") // This is a type annotation. It doesn't affect how the code functions, but it
+                                // gives useful information that other tools, like Visual Studio Code, can use
+                                // to interact with the codebase (e.g., supressing any warnings related to
+                                // unused variables).
     public static void main(String[] args) {
         /*
          * Integers
